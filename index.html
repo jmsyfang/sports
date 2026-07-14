@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boost EV Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Boost EV Calculator</h1>
+    <p class="subtitle">Enter a bet and a profit boost to see whether it's positive expected value, with every step of the math shown.</p>
+
+    <div class="mode-toggle" role="tablist">
+      <button type="button" id="mode-pct" class="mode-btn active" data-mode="pct">% Profit Boost</button>
+      <button type="button" id="mode-flat" class="mode-btn" data-mode="flat">Flat Odds Boost</button>
+    </div>
+    <p class="mode-hint" id="mode-hint">"30% boost" style promos — your winnings are multiplied by a percentage.</p>
+
+    <form id="calc-form">
+      <label for="wager">Wager ($)</label>
+      <input type="number" id="wager" placeholder="20" step="0.01" min="0" required>
+
+      <label for="your-odds">Your side's odds — original, unboosted (American, e.g. -115 or +150)</label>
+      <input type="number" id="your-odds" placeholder="-115" required>
+
+      <label for="opp-odds">Opposing side's odds (the other side of the same market, needed to devig)</label>
+      <input type="number" id="opp-odds" placeholder="-115" required>
+
+      <div id="pct-group">
+        <label for="boost">Profit boost (%)</label>
+        <input type="number" id="boost" placeholder="30" step="0.1" min="0">
+      </div>
+
+      <div id="flat-group" class="hidden">
+        <label for="boosted-odds">Boosted odds — read this from your bet slip after applying the token, don't hand-calculate it (American, e.g. -100 or +250)</label>
+        <input type="number" id="boosted-odds" placeholder="-100">
+      </div>
+
+      <button type="submit">Calculate</button>
+    </form>
+
+    <div id="error" class="error hidden"></div>
+
+    <section id="results" class="hidden"></section>
+  </main>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
